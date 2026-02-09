@@ -1,53 +1,315 @@
+# Week 3: Voice Agent Development
 
-# Week 3: Pretraining Data Collection & Extraction
+**Machine Learning Engineer in Generative AI Era - Professional Homework Repository**
 
-Welcome to **Week 3** of the Machine Learning Engineer in the Generative AI Era course!
-
-This week, we focus on **how the world’s best LLMs are actually trained: building and processing massive, high-quality pretraining datasets**. You’ll learn the core skills for collecting, cleaning, and preparing raw web and multimodal data—essential for research agents and anyone building foundation models.
-
----
-
-## 📝 Overview
-
-**Lecture Themes:**
-- Why data quality and diversity matter for LLM pretraining
-- Real-world pretraining pipelines: Common Crawl, OCR (image-to-text), ASR (audio-to-text)
-- Data cleaning and filtering techniques used in LLaMA 4, GPT-4, and other SOTA models
-- Hands-on project: from web scraping to deduplication
-
-**Key Takeaways:**
-- “Garbage in, garbage out”—the value of your pretraining data defines the value of your model
-- Multi-source data pipelines (web, PDF, audio) are the norm for modern LLMs
-- Filtering, deduplication, and language/PII checks are essential for data quality
-- You’ll practice with open-source tools like Trafilatura, Tesseract, Surya, Whisper, and more
+Build a production-ready voice interface for your research agent using ASR and TTS.
 
 ---
 
-## 🖥️ Hands-On Project 3: Build Your Own Pretraining Dataset (Challenging)
+## 📋 Table of Contents
 
-### Objective
-You’ll design and implement a *mini* LLM data pipeline, just like big labs do—scraping real scientific papers, running OCR on PDFs, and cleaning/filtering your own dataset.
+- [Overview](#overview)
+- [Learning Objectives](#learning-objectives)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Repository Structure](#repository-structure)
+- [Assignment Structure](#assignment-structure)
+- [Deliverables](#deliverables)
+- [Grading Rubric](#grading-rubric)
+- [Getting Started](#getting-started)
+- [Resources](#resources)
 
-### Tasks
+---
 
-1. **Scrape Papers from arXiv**
-   - Select a topic (e.g., NLP, AI safety, robotics)
-   - Use Python (requests, BeautifulSoup, scrapy, etc.) to download a sample set of arXiv papers
+## Overview
 
-2. **Extract Text via OCR**
-   - Convert downloaded PDFs to raw text using OCR tools:
-     - [Tesseract](https://github.com/tesseract-ocr/tesseract) (easy, open-source)
-     - [Surya](https://github.com/VikParuchuri/surya) (layout-aware OCR for scientific docs)
-     - OpenAI GPT-4o Vision API (if available; handles tables and images)
-   - Tips: Pre-process images (grayscale, denoise) for better OCR accuracy
+### What You'll Build
 
-3. **Apply Data Cleaning & Filtering**
-   - Remove duplicate content (e.g., MinHash deduplication)
-   - Strip PII, non-English or low-quality text
-   - Optional: Filter HTML, extract only main article content
+This week, you'll develop a voice-enabled research agent with:
+- **Speech Recognition** using OpenAI Whisper
+- **Text-to-Speech** using pyttsx3 or Coqui TTS
+- **Conversation Memory** for multi-turn dialogues
+- **FastAPI Server** for HTTP voice interface
+- **Async Processing** for low-latency responses
 
-4. **Report & Analyze**
-   - Document your pipeline, the data you collected, and *defects/issues* you observed (e.g., OCR failures, duplicates, wrong language)
+### Why This Matters
+
+Voice interfaces make AI systems more accessible and natural. Adding voice to your research agent enables hands-free operation, accessibility for users with disabilities, and more engaging interactions.
+
+### Time Estimate
+
+- **Core Assignment:** 10-14 hours
+- **Optional Enhancements:** 2-4 hours
+- **Total:** 12-18 hours
+
+---
+
+## Learning Objectives
+
+By the end of this week, you will be able to:
+
+1. **✓ Implement Speech Recognition**
+   - Use Whisper for ASR
+   - Handle multiple languages
+   - Optimize for accuracy and speed
+
+2. **✓ Generate Natural Speech**
+   - Use pyttsx3 for offline TTS
+   - Adjust voice parameters
+   - Save audio to files
+
+3. **✓ Build Voice API**
+   - Create FastAPI endpoints
+   - Handle audio uploads
+   - Return audio responses
+
+4. **✓ Manage Conversations**
+   - Track 5-turn history
+   - Manage sessions
+   - Format context for LLMs
+
+5. **✓ Optimize Performance**
+   - Use async/await
+   - Achieve <3s latency
+   - Monitor performance
+
+---
+
+## Prerequisites
+
+### Required Knowledge
+- Python programming
+- Basic async/await concepts
+- HTTP APIs basics
+
+### Required Software
+- **Python:** 3.9+
+- **ffmpeg:** For audio processing
+- **Git:** Version control
+
+### Completed Assignments
+- Week 1: Prompt engineering
+- Week 2: OCR pipeline (for document integration)
+
+---
+
+## Installation
+
+### Quick Start
+
+```bash
+# 1. Navigate to repository
+cd Week3_Homework
+
+# 2. Install ffmpeg (required for audio)
+# macOS:
+brew install ffmpeg
+
+# Ubuntu:
+sudo apt update && sudo apt install ffmpeg
+
+# 3. Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 4. Install dependencies
+pip install -r requirements.txt
+
+# 5. Configure environment
+cp .env.example .env
+
+# 6. Verify installation
+python -c "import whisper; print('✓ Setup complete!')"
+```
+
+---
+
+## Repository Structure
+
+```
+Week3_Homework/
+├── notebooks/              # Jupyter notebooks
+│   ├── 00_setup_verification.ipynb
+│   ├── 01_speech_recognition.ipynb
+│   ├── 02_text_to_speech.ipynb
+│   ├── 03_fastapi_skeleton.ipynb
+│   ├── 04_conversation_memory.ipynb
+│   ├── 05_async_processing.ipynb
+│   ├── 06_complete_voice_agent.ipynb
+│   └── 07_research_agent_integration.ipynb
+│
+├── src/                    # Python modules
+│   ├── __init__.py
+│   ├── asr_client.py
+│   ├── tts_engine.py
+│   ├── conversation_manager.py
+│   ├── voice_agent.py
+│   └── utils.py
+│
+├── outputs/                # Deliverables
+│   ├── voice_agent_demo.md
+│   ├── latency_report.md
+│   ├── conversation_examples.md
+│   └── homework_reflection.md
+│
+├── docs/                   # Documentation
+│   ├── setup_guide.md
+│   └── troubleshooting.md
+│
+└── data/                   # Audio files
+```
+
+---
+
+## Assignment Structure
+
+### Notebook 00: Setup Verification (30 min)
+- Verify Whisper installation
+- Test audio libraries
+- Check TTS engines
+
+### Notebook 01: Speech Recognition (2 hours)
+- Basic Whisper usage
+- Language detection
+- Timestamp extraction
+
+### Notebook 02: Text-to-Speech (1.5 hours)
+- pyttsx3 basics
+- Voice customization
+- Save audio files
+
+### Notebook 03: FastAPI Server (2 hours)
+- Create endpoints
+- Handle file uploads
+- Return audio responses
+
+### Notebook 04: Conversation Memory (2 hours)
+- Track conversation history
+- Session management
+- Context formatting
+
+### Notebook 05: Async Processing (2 hours)
+- Async/await patterns
+- Performance optimization
+- Latency monitoring
+
+### Notebook 06: Complete Voice Agent (2 hours)
+- Integrate all components
+- End-to-end pipeline
+- Testing
+
+### Notebook 07: Research Integration (1.5 hours)
+- Connect to Week 2 documents
+- Voice-enabled queries
+- Prepare for Week 4 RAG
+
+---
+
+## Deliverables
+
+### 1. Voice Agent Demo (`voice_agent_demo.md`) - 25%
+- Architecture diagram
+- 3+ demo scenarios
+- Audio samples
+- Features implemented
+
+### 2. Latency Report (`latency_report.md`) - 25%
+- Component benchmarks
+- Optimization strategies
+- Performance targets
+- Trade-off analysis
+
+### 3. Conversation Examples (`conversation_examples.md`) - 25%
+- Multi-turn dialogues
+- Edge cases
+- User experience insights
+- Context retention demos
+
+### 4. Homework Reflection (`homework_reflection.md`) - 10%
+- Learning assessment
+- Time tracking
+- Challenges faced
+- Code quality review
+
+### 5. Code Quality - 15%
+- Clean, modular code
+- Proper documentation
+- Error handling
+- Reusability
+
+---
+
+## Grading Rubric
+
+**Total Points: 100**
+
+| Component | Points | Criteria |
+|-----------|--------|----------|
+| ASR Implementation | 15 | Whisper working, multi-language, accurate |
+| TTS Implementation | 15 | pyttsx3/Coqui working, customizable |
+| Conversation Memory | 15 | 5-turn history, sessions, persistence |
+| FastAPI Server | 15 | Audio upload/download, endpoints tested |
+| Performance | 15 | <3s latency, async processing |
+| Code Quality | 15 | Clean, documented, modular |
+| Documentation | 10 | Comprehensive deliverables |
+
+---
+
+## Getting Started
+
+### Day 1: Setup & ASR (3-4 hours)
+1. Complete installation
+2. Run notebook 00-01
+3. Test Whisper models
+4. Gather audio samples
+
+### Day 2: TTS & API (3-4 hours)
+1. Complete notebooks 02-03
+2. Build FastAPI server
+3. Test endpoints
+
+### Day 3: Memory & Optimization (3-4 hours)
+1. Complete notebooks 04-05
+2. Implement conversation tracking
+3. Optimize latency
+
+### Day 4: Integration (3-4 hours)
+1. Complete notebooks 06-07
+2. Build complete pipeline
+3. Connect to research agent
+
+### Day 5: Documentation (2-3 hours)
+1. Complete all deliverables
+2. Record demos
+3. Submit assignment
+
+---
+
+## Resources
+
+### Documentation
+- **Whisper:** https://github.com/openai/whisper
+- **FastAPI:** https://fastapi.tiangolo.com/
+- **pyttsx3:** https://pypi.org/project/pyttsx3/
+
+### Tutorials
+- [Whisper Tutorial](https://platform.openai.com/docs/guides/speech-to-text)
+- [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/)
+- [Async Python](https://realpython.com/async-io-python/)
+
+---
+
+**Questions? Issues? Need Help?**
+
+- 📧 Email: [instructor@course.edu]
+- 💬 Discussion Forum: [Link]
+- 🏢 Office Hours: [Schedule]
+
+---
+
+**Version:** 1.0.0  
+**Last Updated:** [Date]  
+**Maintained by:** Course Staff
 
 ---
 
